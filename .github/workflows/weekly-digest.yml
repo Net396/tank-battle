@@ -1,0 +1,24 @@
+name: Weekly GitHub Digest
+
+on:
+  schedule:
+    # 每周一早上 9:00 北京时间 (UTC+8) = 01:00 UTC
+    - cron: '0 1 * * 1'
+  # 也允许手动触发（方便测试）
+  workflow_dispatch:
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run digest script
+        env:
+          QQ_SMTP_PASS: ${{ secrets.QQ_SMTP_PASS }}
+        run: python weekly_github_digest.py
